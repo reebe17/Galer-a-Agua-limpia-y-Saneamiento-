@@ -1,0 +1,26 @@
+// Seleccionamos todos los items de la galería
+const items = document.querySelectorAll('.ods6-item');
+
+items.forEach(item => {
+    // Al entrar con el mouse: los demás se opacan
+    item.addEventListener('mouseenter', () => {
+        items.forEach(el => {
+            if (el !== item) el.style.opacity = '0.3';
+        });
+    });
+
+    // Al salir con el mouse: todos vuelven a la normalidad
+    item.addEventListener('mouseleave', () => {
+        items.forEach(el => {
+            el.style.opacity = '1';
+        });
+    });
+
+    // Al hacer clic: efecto visual de borde azul fuerte
+    item.addEventListener('click', () => {
+        item.style.borderColor = "#0077B6";
+        setTimeout(() => {
+            item.style.borderColor = "#FFFFFF";
+        }, 500);
+    });
+});
